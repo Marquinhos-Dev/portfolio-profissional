@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Paleta Principal: Verde Esmeralda & Misturas */
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981; /* Verde principal vibrante */
+  --color-brand-600: #059669; /* Verde médio para hover e botões */
+  --color-brand-700: #047857; /* Verde profundo */
+  --color-brand-800: #065f46;
+  --color-brand-900: #064e3b;
+  --color-brand-950: #022c22; /* Mistura de preto com verde floresta */
+
+  /* Superfícies & Cinzas (Tema Claro com leve subtom frio/esverdeado) */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f5f4;    /* Cinza claro com leve mistura de verde */
+  --color-surface-elevated: #e8ecea; /* Cinza médio suave para cards secundários */
+  
+  /* Tipografia & Bordas */
+  --color-ink: #0a0d0b;              /* Preto carvão com toque orgânico */
+  --color-ink-muted: #4b5550;        /* Cinza chumbo esverdeado */
+  --color-border: #d5dcd8;           /* Cinza borda sutil */
+
+  /* Tokens de Design */
+  --radius-card: 0.75rem;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --shadow-glow: 0 0 20px -5px rgba(16, 185, 129, 0.25);
+}
+
+.dark {
+  /* Superfícies & Preto (Tema Escuro com misturas de preto e cinza grafite) */
+  --color-surface: #070908;          /* Preto profundo com leve nuance verde */
+  --color-surface-muted: #111513;    /* Cinza grafite muito escuro */
+  --color-surface-elevated: #1a201d; /* Cinza escuro para elementos elevados */
+
+  /* Tipografia & Bordas no Dark Mode */
+  --color-ink: #f4f7f5;              /* Branco gelo suave */
+  --color-ink-muted: #939e98;        /* Cinza médio neutro */
+  --color-border: #232b27;           /* Cinza borda escura */
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Utilitário opcional para destaques e gradientes sutis da marca */
+.bg-brand-gradient {
+  background: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-950));
+}
