@@ -13,8 +13,8 @@ interface IconBoxProps extends HTMLAttributes<HTMLSpanElement> {
 
 const variants: Record<IconBoxVariant, string> = {
     soft: 'bg-brand-50 dark:bg-brand-950 border border-brand-200 dark:border-brand-900 text-brand-600 dark:text-brand-400',
-    solid: 'bg-brand-600 text-white shadow-glow',
-    gradient: 'bg-brand-gradient text-white shadow-glow',
+    solid: 'bg-brand-600 text-on-brand shadow-glow',
+    gradient: 'bg-brand-gradient text-on-brand shadow-glow',
 };
 
 const shapes: Record<IconBoxShape, string> = {

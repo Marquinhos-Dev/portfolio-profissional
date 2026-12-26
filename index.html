@@ -3,25 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://marcos-conrado-desenvolvedor.vercel.app/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Marcos Conrado | Desenvolvedor</title>
+    <title>Marcos Conrado | Soluções Digitais para Negócios</title>
     <meta
       name="description"
-      content="Transformo ideias em sites, painéis de controle, sistemas web e aplicativos Android que organizam sua empresa e aumentam suas vendas."
+      content="Crio sites, lojas virtuais, sistemas sob medida e automações de WhatsApp para tirar você do trabalho manual, aposentar planilhas confusas e fazer sua empresa crescer com previsibilidade."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:title" content="Marcos Conrado | Desenvolvedor" />
+    <meta property="og:url" content="https://marcos-conrado-desenvolvedor.vercel.app/" />
+    <meta property="og:title" content="Marcos Conrado | Soluções Digitais para Negócios" />
     <meta
       property="og:description"
-      content="Transformo ideias em sites, painéis de controle, sistemas web e aplicativos Android que organizam sua empresa e aumentam suas vendas."
+      content="Crio sites, lojas virtuais, sistemas sob medida e automações de WhatsApp para tirar você do trabalho manual, aposentar planilhas confusas e fazer sua empresa crescer com previsibilidade."
     />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Marcos Conrado | Desenvolvedor" />
+    <meta name="twitter:title" content="Marcos Conrado | Soluções Digitais para Negócios" />
     <meta
       name="twitter:description"
-      content="Transformo ideias em sites, painéis de controle, sistemas web e aplicativos Android que organizam sua empresa e aumentam suas vendas."
+      content="Crio sites, lojas virtuais, sistemas sob medida e automações de WhatsApp para tirar você do trabalho manual, aposentar planilhas confusas e fazer sua empresa crescer com previsibilidade."
     />
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('portfolio-theme');
+          const isDark =
+            stored === 'dark' ||
+            (stored !== 'light' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch {
+          // Ignora indisponibilidade de localStorage
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

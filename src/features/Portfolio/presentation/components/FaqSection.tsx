@@ -10,6 +10,7 @@ export function FaqSection() {
         <Section id="duvidas">
             <div className="max-w-3xl mx-auto">
                 <SectionHeader
+                    badge="Tire suas dúvidas"
                     title="Dúvidas frequentes"
                     description="Respostas diretas para as perguntas mais comuns de quem vai tirar um projeto do papel."
                     className="mb-8"

@@ -4,7 +4,7 @@ import { Button } from '@/shared/ui/atoms/Button';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 
 export function NotFoundPage() {
-    useDocumentTitle('Página não encontrada (404)');
+    useDocumentTitle('Página não encontrada (404)', { noIndex: true });
 
     return (
         <section className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">

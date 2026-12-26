@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import { siteConfig } from '@/core/config/site.config';
 
 interface DocumentSeoOptions {
-    description?: string;
+    description?: string | undefined;
+    noIndex?: boolean | undefined;
 }
 
 export function useDocumentTitle(title?: string, options?: DocumentSeoOptions): void {
@@ -23,8 +24,37 @@ export function useDocumentTitle(title?: string, options?: DocumentSeoOptions): 
             metaDescription.setAttribute('content', options.description);
         }
 
+        let createdRobotsMeta: HTMLMetaElement | null = null;
+        let previousRobotsContent: string | null = null;
+
+        if (options?.noIndex) {
+            const existingRobots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+            if (existingRobots) {
+                previousRobotsContent = existingRobots.getAttribute('content');
+                existingRobots.setAttribute('content', 'noindex, nofollow');
+            } else {
+                createdRobotsMeta = document.createElement('meta');
+                createdRobotsMeta.setAttribute('name', 'robots');
+                createdRobotsMeta.setAttribute('content', 'noindex, nofollow');
+                document.head.appendChild(createdRobotsMeta);
+            }
+        }
+
         return () => {
             document.title = previousTitle;
+
+            if (createdRobotsMeta) {
+                createdRobotsMeta.remove();
+            } else if (options?.noIndex) {
+                const existingRobots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+                if (existingRobots) {
+                    if (previousRobotsContent !== null) {
+                        existingRobots.setAttribute('content', previousRobotsContent);
+                    } else {
+                        existingRobots.removeAttribute('content');
+                    }
+                }
+            }
         };
-    }, [title, options?.description]);
+    }, [title, options?.description, options?.noIndex]);
 }

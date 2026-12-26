@@ -2,46 +2,76 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  /* Paleta Principal: Verde Esmeralda & Misturas */
-  --color-brand-50: #ecfdf5;
-  --color-brand-100: #d1fae5;
-  --color-brand-200: #a7f3d0;
-  --color-brand-300: #6ee7b7;
-  --color-brand-400: #34d399;
-  --color-brand-500: #10b981; /* Verde principal vibrante */
-  --color-brand-600: #059669; /* Verde médio para hover e botões */
-  --color-brand-700: #047857; /* Verde profundo */
-  --color-brand-800: #065f46;
-  --color-brand-900: #064e3b;
-  --color-brand-950: #022c22; /* Mistura de preto com verde floresta */
+:root {
+  /* Paleta Tema Claro */
+  --white: #ffffffff;
+  --ash-grey: #c7d2ccff;
+  --muted-teal: #8da998ff;
+  --mint-leaf: #62a87eff;
+  --shamrock: #419864ff;
 
-  /* Superfícies & Cinzas (Tema Claro com leve subtom frio/esverdeado) */
-  --color-surface: #ffffff;
-  --color-surface-muted: #f3f5f4;    /* Cinza claro com leve mistura de verde */
-  --color-surface-elevated: #e8ecea; /* Cinza médio suave para cards secundários */
-  
-  /* Tipografia & Bordas */
-  --color-ink: #0a0d0b;              /* Preto carvão com toque orgânico */
-  --color-ink-muted: #4b5550;        /* Cinza chumbo esverdeado */
-  --color-border: #d5dcd8;           /* Cinza borda sutil */
+  /* Paleta Tema Escuro */
+  --black: #000000ff;
+  --granite: #526259ff;
+  --pine-teal: #2c533cff;
+  --dark-emerald: #196337ff;
+  --turf-green: #057331ff;
+}
+
+@theme {
+  /* Escala Brand (Tema Claro: shamrock, mint-leaf, muted-teal, ash-grey) */
+  --color-brand-50: color-mix(in srgb, var(--white) 86%, var(--mint-leaf));
+  --color-brand-100: color-mix(in srgb, var(--white) 70%, var(--mint-leaf));
+  --color-brand-200: var(--ash-grey);
+  --color-brand-300: var(--muted-teal);
+  --color-brand-400: var(--mint-leaf);
+  --color-brand-500: var(--shamrock);
+  --color-brand-600: color-mix(in srgb, var(--shamrock) 55%, var(--dark-emerald));
+  --color-brand-700: var(--dark-emerald);
+  --color-brand-800: var(--pine-teal);
+  --color-brand-900: color-mix(in srgb, var(--pine-teal) 80%, var(--black));
+  --color-brand-950: color-mix(in srgb, var(--pine-teal) 55%, var(--black));
+
+  /* Superfícies (Tema Claro) */
+  --color-surface: var(--white);
+  --color-surface-muted: color-mix(in srgb, var(--white) 72%, var(--ash-grey));
+  --color-surface-elevated: color-mix(in srgb, var(--white) 45%, var(--ash-grey));
+
+  /* Tipografia, Bordas e Contraste sobre Brand */
+  --color-ink: color-mix(in srgb, var(--black) 90%, var(--pine-teal));
+  --color-ink-muted: var(--granite);
+  --color-border: var(--ash-grey);
+  --color-on-brand: var(--white);
 
   /* Tokens de Design */
   --radius-card: 0.75rem;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --shadow-glow: 0 0 20px -5px rgba(16, 185, 129, 0.25);
+  --shadow-glow: 0 0 20px -5px color-mix(in srgb, var(--shamrock) 45%, transparent);
 }
 
 .dark {
-  /* Superfícies & Preto (Tema Escuro com misturas de preto e cinza grafite) */
-  --color-surface: #070908;          /* Preto profundo com leve nuance verde */
-  --color-surface-muted: #111513;    /* Cinza grafite muito escuro */
-  --color-surface-elevated: #1a201d; /* Cinza escuro para elementos elevados */
+  /* Escala Brand (Tema Escuro: turf-green, dark-emerald, pine-teal, granite) */
+  --color-brand-300: var(--muted-teal);
+  --color-brand-400: var(--mint-leaf);
+  --color-brand-500: var(--turf-green);
+  --color-brand-600: var(--turf-green);
+  --color-brand-700: var(--dark-emerald);
+  --color-brand-800: var(--pine-teal);
+  --color-brand-900: var(--pine-teal);
+  --color-brand-950: color-mix(in srgb, var(--pine-teal) 55%, var(--black));
+
+  /* Superfícies (Tema Escuro) */
+  --color-surface: var(--black);
+  --color-surface-muted: color-mix(in srgb, var(--black) 82%, var(--pine-teal));
+  --color-surface-elevated: color-mix(in srgb, var(--black) 65%, var(--pine-teal));
 
   /* Tipografia & Bordas no Dark Mode */
-  --color-ink: #f4f7f5;              /* Branco gelo suave */
-  --color-ink-muted: #939e98;        /* Cinza médio neutro */
-  --color-border: #232b27;           /* Cinza borda escura */
+  --color-ink: color-mix(in srgb, var(--white) 92%, var(--ash-grey));
+  --color-ink-muted: var(--muted-teal);
+  --color-border: color-mix(in srgb, var(--granite) 55%, var(--black));
+  --color-on-brand: var(--white);
+
+  --shadow-glow: 0 0 20px -5px color-mix(in srgb, var(--turf-green) 55%, transparent);
 }
 
 body {
@@ -50,9 +80,9 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
-/* Utilitário opcional para destaques e gradientes sutis da marca */
 .bg-brand-gradient {
-  background: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-950));
+  background: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-800));
 }

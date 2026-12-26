@@ -4,7 +4,7 @@ export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const variants: Record<ButtonVariant, string> = {
-    primary: 'bg-brand-600 text-white hover:bg-brand-700 shadow-sm hover:shadow-glow',
+    primary: 'bg-brand-600 text-on-brand hover:bg-brand-700 shadow-sm hover:shadow-glow',
     secondary: 'bg-surface-muted text-ink hover:bg-surface-elevated border border-border',
     outline: 'border border-border bg-surface text-ink hover:bg-surface-muted hover:border-brand-500',
     ghost: 'bg-transparent text-ink-muted hover:text-ink hover:bg-surface-muted',

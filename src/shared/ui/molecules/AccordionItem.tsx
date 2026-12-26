@@ -22,9 +22,12 @@ export function AccordionItem({
                 className,
             )}
         >
-            <summary className="font-semibold text-ink cursor-pointer list-none flex justify-between items-center gap-4">
+            <summary className="rounded-md font-semibold text-ink cursor-pointer list-none flex justify-between items-center gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
                 <span>{title}</span>
-                <span className="text-brand-600 dark:text-brand-400 text-xl font-normal group-open:rotate-45 transition-transform">
+                <span
+                    aria-hidden="true"
+                    className="text-brand-600 dark:text-brand-400 text-xl font-normal group-open:rotate-45 transition-transform"
+                >
                     +
                 </span>
             </summary>
